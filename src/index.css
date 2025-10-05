@@ -1,0 +1,172 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Community Scenery App Design System */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap');
+
+@layer base {
+  :root {
+    /* Nature-inspired color palette */
+    --background: 120 20% 97%;
+    --foreground: 160 15% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 160 15% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 160 15% 15%;
+
+    /* Forest green primary */
+    --primary: 140 45% 35%;
+    --primary-foreground: 0 0% 98%;
+    --primary-glow: 140 55% 45%;
+
+    /* Water blue secondary */
+    --secondary: 200 70% 45%;
+    --secondary-foreground: 0 0% 98%;
+    --secondary-glow: 200 80% 55%;
+
+    /* Earth tones */
+    --muted: 120 15% 94%;
+    --muted-foreground: 160 8% 45%;
+
+    --accent: 35 80% 60%;
+    --accent-foreground: 160 15% 15%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 120 10% 88%;
+    --input: 120 10% 95%;
+    --ring: 140 45% 35%;
+
+    --radius: 0.75rem;
+
+    /* Custom nature gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(140 45% 35%) 0%, hsl(160 50% 25%) 50%, hsl(200 70% 35%) 100%);
+    --gradient-nature: linear-gradient(180deg, hsl(140 55% 45%) 0%, hsl(120 50% 40%) 100%);
+    --gradient-water: linear-gradient(180deg, hsl(200 80% 55%) 0%, hsl(220 70% 45%) 100%);
+    --gradient-subtle: linear-gradient(180deg, hsl(120 20% 97%) 0%, hsl(120 15% 94%) 100%);
+
+    /* Shadows with nature theme */
+    --shadow-nature: 0 10px 30px -10px hsl(140 45% 35% / 0.3);
+    --shadow-glow: 0 0 40px hsl(140 55% 45% / 0.4);
+    --shadow-card: 0 4px 20px -4px hsl(160 15% 15% / 0.15);
+
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-spring: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    /* Dark mode nature theme */
+    --background: 160 15% 8%;
+    --foreground: 120 20% 90%;
+    --card: 160 15% 10%;
+    --card-foreground: 120 20% 90%;
+    --primary: 140 55% 45%;
+    --primary-glow: 140 65% 55%;
+    --secondary: 200 80% 55%;
+    --secondary-glow: 200 90% 65%;
+    --muted: 160 10% 15%;
+    --muted-foreground: 120 15% 60%;
+    --border: 160 10% 20%;
+    --input: 160 10% 15%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --ring: 140 55% 45%;
+    --sidebar-background: 160 10% 12%;
+    --sidebar-foreground: 120 20% 90%;
+    --sidebar-primary: 140 55% 45%;
+    --sidebar-primary-foreground: 160 15% 8%;
+    --sidebar-accent: 160 10% 15%;
+    --sidebar-accent-foreground: 120 20% 90%;
+    --sidebar-border: 160 10% 20%;
+    --sidebar-ring: 140 55% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-inter;
+  }
+
+  /* Typography system */
+  .font-display {
+    font-family: 'Playfair Display', serif;
+  }
+
+  .font-inter {
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* Gradient utilities */
+  .bg-gradient-hero {
+    background: var(--gradient-hero);
+  }
+
+  .bg-gradient-nature {
+    background: var(--gradient-nature);
+  }
+
+  .bg-gradient-water {
+    background: var(--gradient-water);
+  }
+
+  .bg-gradient-subtle {
+    background: var(--gradient-subtle);
+  }
+
+  /* Shadow utilities */
+  .shadow-nature {
+    box-shadow: var(--shadow-nature);
+  }
+
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+
+  /* Animation utilities */
+  .transition-smooth {
+    transition: var(--transition-smooth);
+  }
+
+  .transition-spring {
+    transition: var(--transition-spring);
+  }
+
+  /* Hover effects */
+  .hover-lift {
+    @apply transition-spring;
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-glow);
+  }
+}
